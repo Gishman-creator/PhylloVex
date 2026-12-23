@@ -1,0 +1,210 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* PhylloVex tokens. Greens come from the three leaves of the logo; "sprout" is a
+   lighter young-leaf tint of the olive leaf; "rust" is named after leaf rust. */
+:root {
+  --background: #ffffff;
+  --foreground: #14291c;
+  --card: #ffffff;
+  --card-foreground: #14291c;
+  --popover: #ffffff;
+  --popover-foreground: #14291c;
+  --primary: #1f5631;
+  --primary-foreground: #ffffff;
+  --secondary: #e0ebda;
+  --secondary-foreground: #143a21;
+  --muted: #edf3ea;
+  --muted-foreground: #4b5f51;
+  --accent: #e4eddf;
+  --accent-foreground: #143a21;
+  --destructive: #a8431c;
+  --border: #d9e4d5;
+  --input: #8a9c8d;
+  --ring: #738b3d;
+  --chart-1: #2a7246;
+  --chart-2: #738b3d;
+  --chart-3: #1f5631;
+  --chart-4: #a8431c;
+  --chart-5: #8a5a00;
+  --radius: 0.9rem;
+  --sidebar: #ffffff;
+  --sidebar-foreground: #14291c;
+  --sidebar-primary: #1f5631;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #e4eddf;
+  --sidebar-accent-foreground: #143a21;
+  --sidebar-border: #d9e4d5;
+  --sidebar-ring: #738b3d;
+}
+
+/* The reviewer dashboard uses the dark leaf for its sidebar. */
+.theme-reviewer {
+  --sidebar: #143a21;
+  --sidebar-foreground: #eaf3e4;
+  --sidebar-accent: #d3e593;
+  --sidebar-accent-foreground: #143a21;
+  --sidebar-border: #143a21;
+  --sidebar-ring: #d3e593;
+}
+
+@theme inline {
+  --font-sans: var(--font-commissioner), "Segoe UI", sans-serif;
+  --font-heading: var(--font-commissioner), "Segoe UI", sans-serif;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+}
+
+@theme {
+  --color-forest: #1f5631;
+  --color-forest-deep: #143a21;
+  --color-leaf: #2a7246;
+  --color-olive: #738b3d;
+  --color-olive-deep: #51642a;
+  --color-sprout: #d3e593;
+  --color-mist: #edf3ea;
+  --color-sage: #d5e2cf;
+  --color-rust: #a8431c;
+  --color-rust-soft: #fbe6dc;
+  --color-pest: #9b2f5f;
+  --color-pest-soft: #fae5ed;
+  --color-disease: #1b5c9e;
+  --color-disease-soft: #e1edf9;
+  --color-amber: #8a5a00;
+  --color-amber-soft: #fdeec6;
+  --ease-leaf: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* Signature shape: rounded, with one pointed corner like the logo's leaf tips. */
+@utility rounded-leaf {
+  border-radius: 1.75rem;
+  border-top-right-radius: 0.4rem;
+}
+@utility rounded-leaf-sm {
+  border-radius: 1rem;
+  border-top-right-radius: 0.25rem;
+}
+@utility rounded-leaf-xs {
+  border-radius: 0.65rem;
+  border-top-right-radius: 0.15rem;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    color-scheme: light;
+    scroll-behavior: smooth;
+    @apply font-sans;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-size: 1.0625rem;
+    line-height: 1.6;
+  }
+  h1,
+  h2,
+  .font-heading {
+    font-variation-settings: "FLAR" 100, "VOLM" 60;
+    letter-spacing: -0.022em;
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  a:focus-visible,
+  button:focus-visible {
+    outline: 3px solid var(--color-olive);
+    outline-offset: 3px;
+  }
+}
+
+@layer components {
+  .wrap {
+    @apply mx-auto w-full max-w-[82rem] px-5 sm:px-8;
+  }
+  .h-section {
+    @apply text-[clamp(2.1rem,4.4vw,3.7rem)] leading-[1.04] font-bold text-forest-deep;
+  }
+}
+
+.leaflet-container {
+  font-family: inherit !important;
+  z-index: 0;
+}
+.leaflet-popup-content-wrapper {
+  border-radius: 1rem 0.25rem 1rem 1rem !important;
+}
+.pv-pin {
+  position: relative;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 3px 10px rgb(20 41 28 / 0.45);
+}
+
+.pv-pin-off::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top left, transparent 46%, #5c6b61 46% 54%, transparent 54%);
+}
+
+/* Dashboard display settings. */
+html.text-larger {
+  font-size: 112.5%;
+}
+html.less-movement *,
+html.less-movement *::before,
+html.less-movement *::after {
+  transition-duration: 0.01ms !important;
+  animation-duration: 0.01ms !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
