@@ -23,9 +23,8 @@ export default function Welcome() {
         <View>
           <Rise><Text variant="h1" className="text-4xl text-white">Is your crop sick? Take a photo.</Text></Rise>
           <Rise order={1}><Text className="mt-4 text-lg text-white/90">Find out what it may be, what to do first, and hear when it’s near your farm.</Text></Rise>
-          <Rise order={2} className="mt-7 gap-3">
+          <Rise order={2} className="mt-7">
             <Button variant="sprout" size="lg" onPress={() => router.push('/setup')}><Text>Get started</Text><Icon as={ArrowRight} /></Button>
-            <Button variant="glass" size="lg" onPress={() => router.replace('/home')}><Text>Skip, use sample answers</Text></Button>
           </Rise>
         </View>
       </View>
