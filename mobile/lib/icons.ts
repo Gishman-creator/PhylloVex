@@ -34,3 +34,4 @@ export { default as Smile } from 'lucide-react-native/icons/smile';
 export { default as UserRoundCheck } from 'lucide-react-native/icons/user-round-check';
 export { default as UserRoundSearch } from 'lucide-react-native/icons/user-round-search';
 export { default as X } from 'lucide-react-native/icons/x';
+export { default as HandHelping } from 'lucide-react-native/icons/hand-helping';

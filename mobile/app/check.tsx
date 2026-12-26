@@ -3,7 +3,6 @@ import { Signs, Steps } from '@/components/steps';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import { Card, CardTitle } from '@/components/ui/card';
 import { Icon } from '@/components/ui/icon';
 import { Progress } from '@/components/ui/progress';
 import { Text } from '@/components/ui/text';
@@ -13,7 +12,7 @@ import { addReport, useApp } from '@/lib/store';
 import { cn } from '@/lib/utils';
 import { router } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
-import { Camera, CloudOff, Focus, RotateCcw, Send, UserRoundSearch, X } from '@/lib/icons';
+import { ArrowRight, Camera, CloudOff, Focus, RotateCcw, Send, UserRoundSearch, X } from '@/lib/icons';
 import { useEffect, useState } from 'react';
 import { View } from 'react-native';
 import Animated, { Easing, ReduceMotion, useAnimatedStyle, useSharedValue, withRepeat, withTiming } from 'react-native-reanimated';
@@ -28,7 +27,9 @@ export default function Check() {
   const [done, setDone] = useState(false);
   const again = () => { setShot(null); setDone(false); };
   if (!crop) return (
-    <Page title="Which plant is it?">{(mine.length ? mine : CROPS).map((c, i) => <Rise key={c.name} order={i}><Tap label={c.name} onPress={() => { buzz(); setCrop(c.name); }}><Card size="flush" className="h-36 flex-row items-center"><Photo name={c.photo} className="h-full w-[45%]" /><Text className="font-title flex-1 pl-5 text-2xl">{c.name}</Text></Card></Tap></Rise>)}</Page>
+    <Page title="Which plant is it?"><View className="-mx-5 -mt-6 gap-1">{(mine.length ? mine : CROPS).map((c, i) => <Rise key={c.name} order={i}><Tap label={c.name} onPress={() => { buzz(); setCrop(c.name); }} className="h-44 justify-end">
+      <Photo name={c.photo} className="absolute inset-0" /><View className="from-forest-deep/90 absolute inset-x-0 bottom-0 h-28 bg-linear-to-t to-transparent" />
+      <View className="flex-row items-center justify-between px-5 pb-4"><Text className="font-title text-3xl text-white">{c.name}</Text><Icon as={ArrowRight} className="size-7 text-white" /></View></Tap></Rise>)}</View></Page>
   );
   if (!shot) return <Finder crop={crop} onTake={setShot} />;
   if (!done) return <Looking shot={shot} onDone={() => setDone(true)} />;
@@ -82,9 +83,9 @@ function Looking({ shot, onDone }: { shot: Shot; onDone: () => void }) {
 function Blurry({ shot, again }: { shot: Shot; again: () => void }) {
   return (
     <Page title="Let’s try again" back={again} footer={<><Button size="lg" onPress={again}><Icon as={RotateCcw} /><Text>Take a new photo</Text></Button><Button variant="ghost" onPress={goBack}><Text>Stop</Text></Button></>}>
-      <Photo name={shot.photo} blurry className="leaf h-56" label="Your photo" />
-      <Alert variant="waiting" icon={Focus} className="mt-1"><AlertTitle>The photo is too blurry</AlertTitle><AlertDescription>A clear photo gives a better answer.</AlertDescription></Alert>
-      <Card><CardTitle>Three small tips</CardTitle>{['Hold the phone still, about one hand away.', 'Keep the leaf in the light, without your shadow on it.', 'Show one leaf, not the whole plant.'].map((t, i) => <View key={t} className="flex-row items-center gap-3"><View className="leaf-xs bg-secondary size-10 items-center justify-center"><Text className="font-title text-forest-deep">{i + 1}</Text></View><Text className="flex-1">{t}</Text></View>)}</Card>
+      <Photo name={shot.photo} blurry className="-mx-5 -mt-6 h-72" label="Your photo" />
+      <Alert variant="waiting" icon={Focus}><AlertTitle>The photo is too blurry</AlertTitle><AlertDescription>A clear photo gives a better answer.</AlertDescription></Alert>
+      <View className="gap-4"><Text variant="h2">Three small tips</Text>{['Hold the phone still, about one hand away.', 'Keep the leaf in the light, without your shadow on it.', 'Show one leaf, not the whole plant.'].map((t, i) => <View key={t} className="flex-row items-start gap-4"><Text className="font-title text-leaf w-6 text-2xl">{i + 1}</Text><Text className="flex-1 pt-0.5 text-lg">{t}</Text></View>)}</View>
     </Page>
   );
 }
@@ -96,14 +97,14 @@ function Result({ crop, shot, again }: { crop: Crop; shot: Shot; again: () => vo
   const send = () => { buzz(true); const r = addReport({ crop, photo: shot.photo, problemId: p.id, sure, percent: shot.sure ?? 0 }); router.replace(`/report/${r.id}?new=1`); };
   return (
     <Page title={sure ? 'This may be…' : 'We’re not sure'} back={again} footer={<><Button size="lg" onPress={send}><Icon as={offline ? CloudOff : Send} /><Text>{offline ? 'Save, and send later' : 'Send to a reviewer'}</Text></Button><Button variant="ghost" onPress={again}><Text>Take another photo</Text></Button></>}>
-      <Card size="flush"><Photo name={shot.photo} className="h-60" label="Your photo" />
-        <View className="gap-3 p-5">{sure ? <><KindBadge kind={p.kind} /><Text variant="h1" aria-level="2">{p.name}</Text></> : <><Badge variant="waiting"><Icon as={UserRoundSearch} className="size-4" /><Text>Needs a person</Text></Badge><Text variant="h3" aria-level="2">A trained reviewer should look at this one.</Text></>}
+      <Photo name={shot.photo} className="-mx-5 -mt-6 h-72" label="Your photo" />
+      <View className="gap-3">{sure ? <><KindBadge kind={p.kind} /><Text variant="h1" aria-level="2">{p.name}</Text></> : <><Badge variant="waiting"><Icon as={UserRoundSearch} className="size-4" /><Text>Needs a person</Text></Badge><Text variant="h3" aria-level="2">A trained reviewer should look at this one.</Text></>}
           <View className="gap-1.5"><View className="flex-row justify-between"><Text variant="small">How sure the app is</Text><Text className="font-strong text-sm">{shot.sure}%</Text></View><Progress value={shot.sure} indicatorClassName={sure ? undefined : 'bg-amber'} /></View>
-          <Text variant="small">{sure ? 'The app can be wrong. A person checks it too.' : 'Below 75%, the app never guesses.'}</Text></View></Card>
+          <Text variant="small">{sure ? 'The app can be wrong. A person checks it too.' : 'Below 75%, the app never guesses.'}</Text></View>
       {sure ? <>
-        <Card variant="soft" className="bg-white"><CardTitle>Do you see this too?</CardTitle><Signs p={p} /></Card>
-        <Text variant="h3" aria-level="2" className="mt-4">What to do first</Text><Steps p={p} />
-      </> : <Card variant="sage"><CardTitle>While you wait</CardTitle><Text>Don’t spray anything yet. Keep tools and hands clean, so nothing spreads to other plants.</Text></Card>}
+        <View className="gap-4"><Text variant="h2">Do you see this too?</Text><Signs p={p} /></View>
+        <View><Text variant="h2">What to do first</Text><Steps p={p} /></View>
+      </> : <View className="gap-2"><Text variant="h2">While you wait</Text><Text className="text-lg">Don’t spray anything yet. Keep tools and hands clean, so nothing spreads to other plants.</Text></View>}
     </Page>
   );
 }

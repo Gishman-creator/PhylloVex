@@ -39,7 +39,7 @@ function AccordionItem({
   return (
     <AccordionPrimitive.Item
       className={cn(
-        'leaf-sm bg-white px-4',
+        'border-border border-b',
         className
       )}
       value={value}

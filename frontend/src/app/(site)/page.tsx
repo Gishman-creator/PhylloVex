@@ -5,6 +5,7 @@ import { Photo } from "@/components/photo";
 import { CropGallery } from "@/components/site/crop-gallery";
 import { Faq } from "@/components/site/faq";
 import { Hero } from "@/components/site/hero";
+import { PhoneApp } from "@/components/site/phone-app";
 import { ConfidenceCard, FollowUpCard, LanguageCard, OfflineCard } from "@/components/site/play-cards";
 import { ScrollStory } from "@/components/site/scroll-story";
 import { Showcase } from "@/components/site/showcase";
@@ -57,6 +58,8 @@ export default function Home() {
       </div></div></section>
 
       <section className="wrap py-20 sm:py-28"><Showcase /></section>
+
+      <section className="px-3 pb-3"><PhoneApp /></section>
 
       <section className="px-3"><div className="rounded-leaf bg-mist py-20 sm:py-28"><div className="wrap grid gap-10 lg:grid-cols-[1fr_1.4fr] lg:gap-20">
         <Reveal><h2 className="h-section max-w-[10ch]">Fair questions</h2><p className="mt-4 max-w-[36ch] text-lg text-muted-foreground">Short, honest answers.</p></Reveal>

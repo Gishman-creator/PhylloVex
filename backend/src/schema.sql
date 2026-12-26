@@ -182,7 +182,6 @@ create table if not exists packs (id text primary key, first_version boolean not
 create table if not exists training_photos (id text primary key, name text not null, note text not null, photo text not null, blurred boolean not null default false, keep boolean);
 create table if not exists archived_weeks (id text primary key, week date not null, reports int not null);
 create table if not exists waitlist (id text primary key, country text not null, contact text not null, created_at timestamptz not null default now(), unique (country, contact));
-create table if not exists messages (id text primary key, name text not null, email text not null, role text not null, message text not null, created_at timestamptz not null default now());
 
 -- Who did what. Each row change is stored too, which is how Undo works.
 create table if not exists events (id text primary key, actor text not null, action text not null, undone boolean not null default false, created_at timestamptz not null default now());

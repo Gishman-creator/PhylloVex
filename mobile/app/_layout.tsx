@@ -25,7 +25,7 @@ export default function RootLayout() {
   return (
     <SafeAreaProvider>
       <ThemeProvider value={NAV_THEME}>
-        <StatusBar style="dark" />
+        <StatusBar style="light" />
         {/* On a computer the app stays phone-sized, in the middle. */}
         <View className="bg-sage flex-1 items-center"><View className="w-full max-w-[480px] flex-1 overflow-hidden">
           <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: COLORS.background } }}>

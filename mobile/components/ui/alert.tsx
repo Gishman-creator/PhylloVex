@@ -5,7 +5,7 @@ import type { LucideIcon } from 'lucide-react-native';
 import { View } from 'react-native';
 
 const LOOK = {
-  default: { box: 'bg-secondary', text: 'text-forest-deep' },
+  default: { box: 'bg-sprout', text: 'text-forest-deep' },
   waiting: { box: 'bg-amber-soft', text: 'text-[#5e3d00]' },
   destructive: { box: 'bg-rust-soft', text: 'text-rust-deep' },
 };
@@ -14,8 +14,8 @@ function Alert({ className, variant = 'default', icon, children, ...props }: Rea
   const look = LOOK[variant];
   return (
     <TextClassContext.Provider value={look.text}>
-      <View role="alert" className={cn('leaf-sm flex-row items-start gap-3 p-4', look.box, className)} {...props}>
-        <Icon as={icon} className="mt-0.5 size-6 shrink-0" />
+      <View role="alert" className={cn('flex-row items-start gap-4', className)} {...props}>
+        <View className={cn('leaf-xs size-12 shrink-0 items-center justify-center', look.box)}><Icon as={icon} className="size-6" /></View>
         <View className="shrink grow gap-0.5">{children}</View>
       </View>
     </TextClassContext.Provider>

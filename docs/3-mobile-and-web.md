@@ -26,7 +26,7 @@ The conversation only describes the map dashboard for the people who check repor
 ### Public website
 | Page | Address | Purpose |
 |---|---|---|
-| Home | `/` | What PhylloVex is, with a field map that follows your scrolling, cards you can try, and a look at both dashboards |
+| Home | `/` | What PhylloVex is, with a field map that follows your scrolling, cards you can try, a look at the reviewer dashboard, and how far the phone app is |
 | How it works | `/how-it-works` | The journey from photo to follow-up |
 | Features | `/features` | What it does, and what is different |
 | Countries | `/countries` | World map, and what a farmer sees in an open or closed country |
@@ -61,7 +61,6 @@ The conversation only describes the map dashboard for the people who check repor
 | Countries | `/admin/countries` | Get a country ready, open or pause it, and see who covers each place |
 | Crops and pests | `/admin/crops` | Crop packs and photos waiting to improve recognition |
 | Data sources | `/admin/sources` | Outside sources, licences and freshness |
-| Messages | `/admin/messages` | Messages people sent. The contact page was removed, so no new ones arrive |
 | Settings | `/admin/settings` | Notifications, outbreak rules, reviewer rules, languages, privacy and display |
 
 ### What is real and what is not

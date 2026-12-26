@@ -15,7 +15,7 @@ export const PHOTO = {
   maize: require('@/assets/photos/maize.webp'),
   coffee: require('@/assets/photos/coffee.webp'),
   beans: require('@/assets/photos/beans.webp'),
-  'farmer-hoeing': require('@/assets/photos/farmer-hoeing.webp'),
+  'field-visit': require('@/assets/photos/field-visit.webp'),
 } satisfies Record<string, ImageSourcePropType>;
 export type PhotoName = keyof typeof PHOTO;
 

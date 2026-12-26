@@ -6,7 +6,7 @@ import { Text } from '@/components/ui/text';
 import { PHOTO, type Kind, type PhotoName, type ReportState } from '@/lib/data';
 import { cn } from '@/lib/utils';
 import { router } from 'expo-router';
-import { ArrowLeft, Check, CloudOff, Send, UserRoundCheck, type LucideIcon } from '@/lib/icons';
+import { ArrowLeft, Check, ChevronRight, CloudOff, Send, UserRoundCheck, type LucideIcon } from '@/lib/icons';
 import type { ReactNode } from 'react';
 import { Image, Pressable, ScrollView, View } from 'react-native';
 import Animated, { FadeInDown, ReduceMotion } from 'react-native-reanimated';
@@ -25,17 +25,23 @@ export function Rise({ children, order = 0, className }: { children: ReactNode; 
   return <Animated.View entering={FadeInDown.duration(380).delay(order * 70).reduceMotion(ReduceMotion.System)} className={className}>{children}</Animated.View>;
 }
 
+/** The green top of a page. It runs up behind the phone's own signal and battery icons. */
+export function Top({ title, children }: { title: string; children?: ReactNode }) {
+  const edge = useSafeAreaInsets();
+  return <View className="bg-forest-deep gap-4 px-5 pb-5" style={{ paddingTop: edge.top + 16 }}><Text variant="h1" className="text-white">{title}</Text>{children}</View>;
+}
+
 /** A page opened from a tab, with a back button and an optional button fixed at the bottom. */
 export function Page({ title, children, footer, back }: { title: string; children: ReactNode; footer?: ReactNode; back?: () => void }) {
   const edge = useSafeAreaInsets();
   return (
     <View className="bg-background flex-1">
-      <View className="flex-row items-center gap-3 px-4 pb-3" style={{ paddingTop: edge.top + 12 }}>
-        <Button variant="outline" size="icon" aria-label="Back" onPress={back ?? goBack}><Icon as={ArrowLeft} /></Button>
-        <Text variant="h2" aria-level="1" className="shrink">{title}</Text>
+      <View className="bg-forest-deep flex-row items-center gap-2 px-3 pb-3" style={{ paddingTop: edge.top + 10 }}>
+        <Button variant="ghost" size="icon" aria-label="Back" onPress={back ?? goBack} className="web:hover:bg-white/15 active:bg-white/15"><Icon as={ArrowLeft} className="text-white" /></Button>
+        <Text variant="h2" aria-level="1" className="shrink text-white">{title}</Text>
       </View>
-      <ScrollView className="flex-1" contentContainerClassName="gap-3 px-4 pt-1" contentContainerStyle={{ paddingBottom: footer ? 20 : edge.bottom + 28 }} keyboardShouldPersistTaps="handled">{children}</ScrollView>
-      {footer ? <View className="border-border gap-2.5 border-t bg-white px-4 pt-4" style={{ paddingBottom: edge.bottom + 16 }}>{footer}</View> : null}
+      <ScrollView className="flex-1" contentContainerClassName="gap-7 px-5 pt-6" contentContainerStyle={{ paddingBottom: footer ? 24 : edge.bottom + 28 }} keyboardShouldPersistTaps="handled">{children}</ScrollView>
+      {footer ? <View className="bg-background gap-1.5 px-5 pt-3" style={{ paddingBottom: edge.bottom + 12 }}>{footer}</View> : null}
     </View>
   );
 }
@@ -51,19 +57,27 @@ export const STATE: Record<ReportState, { label: string; badge: 'waiting' | 'qui
   confirmed: { label: 'Confirmed', badge: 'confirmed', icon: UserRoundCheck },
   dismissed: { label: 'Checked, all fine', badge: 'good', icon: Check },
 };
-export function StateBadge({ state }: { state: ReportState }) {
+const INK = { waiting: 'text-[#6b4600]', quiet: 'text-muted-foreground', confirmed: 'text-rust-deep', good: 'text-leaf' };
+/** Where a photo is now: a small picture and a few words. */
+export function StateLine({ state }: { state: ReportState }) {
   const s = STATE[state];
-  return <Badge variant={s.badge}><Icon as={s.icon} className="size-4" /><Text>{s.label}</Text></Badge>;
+  return <View className="flex-row items-center gap-1.5"><Icon as={s.icon} className={cn('size-4', INK[s.badge])} /><Text className={cn('font-strong text-sm', INK[s.badge])}>{s.label}</Text></View>;
 }
 
-/** The leaf-shaped picture tile used to lead a row or a card. */
-export function Tile({ icon, className, dark }: { icon: LucideIcon; className?: string; dark?: boolean }) {
-  return <View className={cn('leaf-xs size-12 shrink-0 items-center justify-center', dark ? 'bg-forest-deep' : 'bg-secondary', className)}><Icon as={icon} className={cn('size-6', dark ? 'text-sprout' : 'text-forest')} /></View>;
+/** One line of a list. Thin lines keep items apart, so nothing needs a box. */
+export function Row({ lead, title, children, onPress, label, className }: { lead?: ReactNode; title: string; children?: ReactNode; onPress: () => void; label: string; className?: string }) {
+  return <Tap label={label} onPress={onPress} className={cn('border-border min-h-18 flex-row items-center gap-4 border-b py-4', className)}>{lead}<View className="flex-1 gap-0.5"><Text className="font-title text-lg">{title}</Text>{children}</View><Icon as={ChevronRight} className="text-forest size-5" /></Tap>;
 }
 
-/** A whole card or row you can tap. With `holds`, it contains its own tick box or choice, which screen readers use instead. */
+/** Space the tab bar takes, so the end of a page is never hidden behind it. */
+export const useBarSpace = () => useSafeAreaInsets().bottom + 96;
+
+/** The leaf-shaped picture tile used to lead a row. */
+export function Tile({ icon, className, ink = 'text-forest' }: { icon: LucideIcon; className?: string; ink?: string }) {
+  return <View className={cn('leaf-xs size-12 shrink-0 items-center justify-center', 'bg-secondary', className)}><Icon as={icon} className={cn('size-6', ink)} /></View>;
+}
+
+/** A whole row or picture you can tap. With `holds`, it contains its own tick box or choice, which screen readers use instead. */
 export function Tap({ children, onPress, label, className, selected, holds }: { children: ReactNode; onPress: () => void; label: string; className?: string; selected?: boolean; holds?: boolean }) {
   return <Pressable {...(holds ? { accessible: false, tabIndex: -1 as const } : { role: 'button' as const, 'aria-label': label, 'aria-pressed': selected })} onPress={onPress} className={cn('active:opacity-85 web:outline-none web:focus-visible:ring-[3px] web:focus-visible:ring-ring/60', className)}>{children}</Pressable>;
 }
-
-export const SampleNote = ({ className }: { className?: string }) => <Badge variant="waiting" className={className}><Text>Sample data</Text></Badge>;

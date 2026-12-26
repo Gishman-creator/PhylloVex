@@ -11,7 +11,7 @@ test("reviewers see only their own places and crops, and nothing private", async
   assert.ok(s.review.reports.length);
   assert.ok(s.review.reports.every((r: any) => r.region === "Huye"));
   assert.ok(!s.review.reports.some((r: any) => ["faw", "cmd"].includes(r.problemId)), "only coffee and beans");
-  assert.deepEqual([s.applications, s.messages], [[], []]);
+  assert.deepEqual(s.applications, []);
   assert.ok(!JSON.stringify(s.people).includes("@"), "no emails of colleagues");
   assert.ok(!/password|token|invite_code/.test(JSON.stringify(s)));
 });

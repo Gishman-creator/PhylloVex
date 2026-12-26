@@ -41,26 +41,26 @@ export default function Setup() {
 
   return (
     <View className="bg-background flex-1">
-      <View className="flex-row items-center gap-4 px-4 pb-4" style={{ paddingTop: edge.top + 12 }}>
-        <Button variant="outline" size="icon" aria-label="Back" onPress={() => (step ? setStep(step - 1) : router.canGoBack() ? goBack() : router.replace('/'))}><Icon as={ArrowLeft} /></Button>
-        <View className="flex-1 gap-1.5"><Text variant="small">Step {step + 1} of 4</Text><Progress value={(step + 1) * 25} /></View>
+      <View className="bg-forest-deep flex-row items-center gap-2 px-3 pr-5 pb-4" style={{ paddingTop: edge.top + 10 }}>
+        <Button variant="ghost" size="icon" aria-label="Back" onPress={() => (step ? setStep(step - 1) : router.canGoBack() ? goBack() : router.replace('/'))} className="web:hover:bg-white/15 active:bg-white/15"><Icon as={ArrowLeft} className="text-white" /></Button>
+        <View className="flex-1 gap-1.5"><Text className="text-sm text-white/90">Step {step + 1} of 4</Text><Progress value={(step + 1) * 25} className="bg-white/20" indicatorClassName="bg-sprout" /></View>
       </View>
-      <ScrollView className="flex-1" contentContainerClassName="gap-3 px-4 pb-6" keyboardShouldPersistTaps="handled">
+      <ScrollView className="flex-1" contentContainerClassName="gap-3 px-5 pb-6" keyboardShouldPersistTaps="handled">
         <Text variant="h1" className="mt-3 mb-3">{TITLES[step]}</Text>
         {step === 0 && <Rise key="lang"><RadioGroup value={lang} onValueChange={setLang}>
           {LANGUAGES.map((l) => (
-            <Tap holds key={l.code} label={`${l.name}, ${l.note}`} onPress={() => l.ready && setLang(l.code)} className={cn('leaf-sm min-h-20 flex-row items-center gap-4 border-2 bg-white px-5 py-3', lang === l.code ? 'border-forest' : 'border-transparent', !l.ready && 'bg-mist')}>
+            <Tap holds key={l.code} label={`${l.name}, ${l.note}`} onPress={() => l.ready && setLang(l.code)} className={cn('border-border -mx-5 min-h-20 flex-row items-center gap-4 border-b px-5 py-4', lang === l.code && 'bg-mist')}>
               <View className="flex-1"><Text className="font-title text-xl">{l.name}</Text><View className="flex-row items-center gap-1.5">{!l.ready && <Icon as={Clock3} className="text-muted-foreground size-4" />}<Text variant="small">{l.note}</Text></View></View>
               <RadioGroupItem value={l.code} disabled={!l.ready} aria-label={l.name} />
             </Tap>
           ))}
         </RadioGroup></Rise>}
         {step === 1 && <Rise key="crops"><Text variant="muted" className="mb-4">Choose all that you grow. We only save what those crops need on your phone.</Text>
-          <View className="flex-row flex-wrap justify-between gap-y-3">
+          <View className="-mx-5 flex-row flex-wrap justify-between gap-y-1">
             {CROPS.map((c) => { const on = s.crops.includes(c.name); return (
-              <Tap holds key={c.name} label={`${c.name}, ${on ? 'chosen' : 'not chosen'}`} onPress={() => flip(c.name)} className={cn('leaf w-[48.5%] overflow-hidden border-[3px] bg-white', on ? 'border-forest' : 'border-white')}>
-                <Photo name={c.photo} className="h-32 w-full" />
-                <View className="flex-row items-center justify-between px-4 py-3"><Text className="font-title text-lg">{c.name}</Text><Checkbox checked={on} onCheckedChange={() => flip(c.name)} aria-label={c.name} /></View>
+              <Tap holds key={c.name} label={`${c.name}, ${on ? 'chosen' : 'not chosen'}`} onPress={() => flip(c.name)} className={'h-48 w-[49.6%] justify-end'}>
+                <Photo name={c.photo} className="absolute inset-0" /><View className="from-forest-deep/90 absolute inset-x-0 bottom-0 h-28 bg-linear-to-t to-transparent" />
+                <View className="flex-row items-center justify-between px-4 pb-3.5"><Text className="font-title text-xl text-white">{c.name}</Text><Checkbox checked={on} onCheckedChange={() => flip(c.name)} aria-label={c.name} className={cn('border-white', !on && 'bg-white/25')} /></View>
               </Tap>); })}
           </View></Rise>}
         {step === 2 && <Rise key="place" className="gap-5">
@@ -81,7 +81,7 @@ export default function Setup() {
         </Rise>}
         {step === 3 && <Rise key="warn" className="gap-4"><RadioGroup value={s.warnBy} onValueChange={(v) => set({ warnBy: v as typeof s.warnBy })}>
           {WAYS.map((w) => (
-            <Tap holds key={w.id} label={`${w.name}. ${w.note}`} onPress={() => { buzz(); set({ warnBy: w.id }); }} className={cn('leaf-sm min-h-20 flex-row items-center gap-4 border-2 bg-white px-4 py-3', s.warnBy === w.id ? 'border-forest' : 'border-transparent')}>
+            <Tap holds key={w.id} label={`${w.name}. ${w.note}`} onPress={() => { buzz(); set({ warnBy: w.id }); }} className={cn('border-border -mx-5 min-h-20 flex-row items-center gap-4 border-b px-5 py-4', s.warnBy === w.id && 'bg-mist')}>
               <View className={cn('leaf-xs size-12 items-center justify-center', s.warnBy === w.id ? 'bg-sprout' : 'bg-secondary')}><Icon as={w.icon} className="text-forest-deep" /></View>
               <View className="flex-1"><Text className="font-title text-lg">{w.name}</Text><Text variant="small">{w.note}</Text></View>
               <RadioGroupItem value={w.id} aria-label={w.name} />
@@ -90,7 +90,7 @@ export default function Setup() {
           {needsPhone && <View className="gap-2"><Label nativeID="phone">Your phone number</Label><Input aria-labelledby="phone" value={s.phone} onChangeText={(phone) => set({ phone })} keyboardType="phone-pad" autoComplete="tel" placeholder="Example: 07…" /><Text variant="small">Any number works here. This preview sends nothing.</Text></View>}
         </Rise>}
       </ScrollView>
-      <View className="px-4 pt-3" style={{ paddingBottom: edge.bottom + 16 }}><Button size="lg" disabled={!ok} onPress={next}><Text>{step < 3 ? 'Next' : 'Finish'}</Text><Icon as={step < 3 ? ArrowRight : Check} /></Button></View>
+      <View className="px-5 pt-3" style={{ paddingBottom: edge.bottom + 16 }}><Button size="lg" disabled={!ok} onPress={next}><Text>{step < 3 ? 'Next' : 'Finish'}</Text><Icon as={step < 3 ? ArrowRight : Check} /></Button></View>
     </View>
   );
 }

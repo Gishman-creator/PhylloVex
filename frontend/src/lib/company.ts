@@ -45,13 +45,12 @@ export const LANGS: Record<string, string> = { en: "English", fr: "French", rw: 
 
 
 export type Review = { places: string[]; reports: Report[]; outbreaks: Outbreak[]; sent: string[]; checkIns: CheckIn[]; needsHelp: NeedsHelp[]; secondChecks: SecondCheck[]; trialDecided: string[] };
-export type Message = { id: string; name: string; email: string; role: string; message: string; when: string };
 export type TrainingPhoto = { id: string; name: string; note: string; photo: string; blurred: boolean };
 export type Company = {
   /** True while the backend holds invented people and reports. */
   sample: boolean;
   me: Person & { request?: { id: string; code: string } };
-  countries: Country[]; people: Person[]; applications: Application[]; review: Review; messages: Message[];
+  countries: Country[]; people: Person[]; applications: Application[]; review: Review;
   weeks: [string, number][]; packs: string[]; photos: TrainingPhoto[];
   settings: { reviewer: Record<string, unknown>; admin: Record<string, unknown> };
 };

@@ -102,14 +102,13 @@ export async function stateFor(db: Db, me: Person) {
     settings: { reviewer: get("reviewer"), admin: admin ? { ...get("admin"), ...rules } : rules },
     review,
   };
-  if (!admin) return { ...base, applications: [], weeks: [], packs: [], photos: [], messages: [] };
-  const [apps, w, packs, photos, messages] = await Promise.all([
+  if (!admin) return { ...base, applications: [], weeks: [], packs: [], photos: [] };
+  const [apps, w, packs, photos] = await Promise.all([
     q("select * from applications order by created_at desc"), weeks(q), q("select id from packs where first_version"),
-    q("select * from training_photos where keep is null order by id"), q("select * from messages order by created_at desc limit 100"),
+    q("select * from training_photos where keep is null order by id"),
   ]);
   return {
     ...base, weeks: w, packs: packs.map((p) => p.id), photos: photos.map((p) => ({ id: p.id, name: p.name, note: p.note, photo: p.photo, blurred: p.blurred })),
-    messages: messages.map((m) => ({ id: m.id, name: m.name, email: m.email, role: m.role, message: m.message, when: ago(m.created_at) })),
     applications: apps.map((a) => ({ ...appOut(a), code: a.code, email: a.email, langs: a.langs, job: a.job, years: a.years, proof: a.proof, file: a.proof_file ?? undefined, referee: a.referee, interest: a.interest, checks: a.checks, history: a.history, person: a.person_id ?? undefined, when: ago(a.created_at) })),
   };
 }

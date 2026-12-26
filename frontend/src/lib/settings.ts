@@ -27,7 +27,6 @@ const START = {
       noReviewer: { app: true, sms: true, email: true },
       waiting: { app: true, sms: false, email: true },
       inactive: { app: true, sms: false, email: false },
-      message: { app: true, sms: false, email: true },
       summary: { app: false, sms: false, email: true },
     } as Notices,
     limit: 75, group: 3, days: 7, inactive: "7",

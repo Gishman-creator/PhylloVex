@@ -3,7 +3,7 @@
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 
 const QA = [
-  ["Can I use PhylloVex today?", "Not yet. This website and the dashboards are a design. The phone app and the service behind it come later."],
+  ["Can I use PhylloVex today?", "Not yet. The website and the dashboards work, but only with sample data. The farmers’ phone app is still being built."],
   ["Will it work without internet?", "That is the plan. The phone checks the photo itself and saves the report until signal returns."],
   ["What if the app gets it wrong?", "It is designed to say when it isn’t sure. A trained reviewer must also confirm a problem before neighbours are warned."],
   ["Who are the reviewers?", "People who know crops and are approved by PhylloVex. They show proof of their training, pass a photo test and do a trial first. Anyone can apply."],

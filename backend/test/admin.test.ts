@@ -63,10 +63,8 @@ test("weeks, photos, packs and public information", async () => {
   const open = await t.browser().get("/public");
   assert.ok(!/@|Sample|limit/.test(JSON.stringify(open.data)), "no people or inner rules in public");
 });
-test("messages and the waiting list are kept", async () => {
+test("the waiting list is kept", async () => {
   const b = t.browser();
-  await b.post("/messages", { name: "Test", email: "a@example.com", role: "Farmer", message: "Hello" });
-  assert.equal((await state()).messages[0].message, "Hello");
   const before = (await land("UG")).waitlist;
   for (const contact of ["me@example.com", "ME@example.com"]) await b.post("/waitlist", { country: "UG", contact });
   assert.equal((await land("UG")).waitlist, before + 1, "the same person counts once");

@@ -4,6 +4,7 @@ How to start it: see [the main README](../README.md). **This is the design only.
 
 ## Where things are
 - `app/`: the screens. `(tabs)` holds Home, Photos, Warnings and Settings. `check.tsx` is the photo check.
+- `components/bits.tsx`: shared parts. Pages are open and flat: use `Row` and thin lines, not cards.
 - `components/ui/`: components from [React Native Reusables](https://reactnativereusables.com), restyled for PhylloVex (MIT licence, see the file there).
 - `global.css`: colours, text sizes and the leaf-shaped corners, the same as the website.
 - `lib/data.ts`: all sample data. `lib/store.ts`: what the app remembers while it is open.

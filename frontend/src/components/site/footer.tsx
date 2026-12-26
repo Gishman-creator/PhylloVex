@@ -21,7 +21,7 @@ export function SiteFooter() {
             </nav>
           ))}
         </div>
-        <p className="wrap relative pb-7 text-white/80">Built by <a href="https://migishayvan.vercel.app" target="_blank" rel="noopener" className="inline-block py-2 font-semibold text-white underline decoration-sprout decoration-2 underline-offset-4 hover:text-sprout">MIGISHA Yvan<span className="sr-only"> (opens in a new tab)</span></a></p>
+        <p className="wrap relative pb-7 text-right text-white/80">Built by <a href="https://migishayvan.vercel.app" target="_blank" rel="noopener" className="inline-block py-2 font-semibold text-white underline decoration-sprout decoration-2 underline-offset-4 hover:text-sprout">MIGISHA Yvan<span className="sr-only"> (opens in a new tab)</span></a></p>
       </div>
     </footer>
   );

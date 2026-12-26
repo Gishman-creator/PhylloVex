@@ -4,8 +4,9 @@ import { cn } from '@/lib/utils';
 import * as DialogPrimitive from '@rn-primitives/dialog';
 import { X } from '@/lib/icons';
 import * as React from 'react';
-import { Platform, Text, View, type GestureResponderEvent, type ViewProps } from 'react-native';
+import { Platform, ScrollView, StyleSheet, useWindowDimensions, type ViewStyle, Text, View, type GestureResponderEvent, type ViewProps } from 'react-native';
 import { FadeIn, FadeOut, ReduceMotion } from 'react-native-reanimated';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { FullWindowOverlay as RNFullWindowOverlay } from 'react-native-screens';
 
 const Dialog = DialogPrimitive.Root;
@@ -15,6 +16,13 @@ const DialogTrigger = DialogPrimitive.Trigger;
 const DialogPortal = DialogPrimitive.Portal;
 
 const DialogClose = DialogPrimitive.Close;
+
+/** On phones a percentage width isn't enough here: the text pushes the window past the edge. So the size is exact. */
+function useWindowBox() {
+  const { width, height } = useWindowDimensions();
+  const edge = useSafeAreaInsets();
+  return { box: { width: Math.min(width - 24, 460), marginBottom: edge.bottom }, scroll: { maxHeight: height - edge.top - edge.bottom - 72 } };
+}
 
 const FullWindowOverlay = Platform.OS === 'ios' ? RNFullWindowOverlay : React.Fragment;
 
@@ -66,23 +74,26 @@ function DialogContent({
   className,
   portalHost,
   children,
+  style,
   ...props
 }: React.ComponentProps<typeof DialogPrimitive.Content> & {
   portalHost?: string;
 }) {
+  const { box, scroll } = useWindowBox();
   return (
     <DialogPortal hostName={portalHost}>
       <DialogOverlay>
         <DialogPrimitive.Content
           className={cn(
-            'leaf z-50 mx-auto flex w-full max-w-[460px] flex-col gap-4 bg-white p-6',
+            'leaf z-50 flex flex-col bg-white p-6',
             Platform.select({
               web: 'animate-in fade-in-0 slide-in-from-bottom-6 duration-300',
             }),
             className
           )}
+          style={{ ...box, ...(StyleSheet.flatten(style as ViewStyle) ?? {}) }}
           {...props}>
-          <>{children}</>
+          <ScrollView style={scroll} className="grow-0" contentContainerClassName="gap-5" bounces={false}>{children}</ScrollView>
           <DialogPrimitive.Close
             className={cn(
               'leaf-xs bg-secondary active:bg-sage absolute right-4 top-4 size-11 items-center justify-center',

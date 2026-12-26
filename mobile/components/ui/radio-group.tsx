@@ -6,7 +6,7 @@ function RadioGroup({
   className,
   ...props
 }: React.ComponentProps<typeof RadioGroupPrimitive.Root>) {
-  return <RadioGroupPrimitive.Root className={cn('gap-2.5', className)} {...props} />;
+  return <RadioGroupPrimitive.Root className={cn('gap-0', className)} {...props} />;
 }
 
 function RadioGroupItem({

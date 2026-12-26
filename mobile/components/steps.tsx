@@ -21,11 +21,11 @@ const LOOK = [
 /** The cheapest and safest step is always first, and the only one that is open. */
 export function Steps({ p }: { p: Problem }) {
   return (
-    <Accordion type="single" collapsible defaultValue="0" className="gap-2.5">
+    <Accordion type="single" collapsible defaultValue="0">
       {LOOK.map((l, i) => (
-        <AccordionItem key={l.title} value={String(i)} className="mb-2.5">
+        <AccordionItem key={l.title} value={String(i)}>
           <AccordionTrigger><View className="flex-1 flex-row items-center gap-3"><View className={cn('leaf-xs size-12 items-center justify-center', l.tile)}><Icon as={l.icon} className={l.ink} /></View><View className="shrink"><Text className="font-title text-lg">{i + 1}. {l.title}</Text><Text className="font-body text-muted-foreground text-sm">{l.cost}</Text></View></View></AccordionTrigger>
-          <AccordionContent><Text>{p.steps[i]}</Text></AccordionContent>
+          <AccordionContent className="pl-15"><Text>{p.steps[i]}</Text></AccordionContent>
         </AccordionItem>
       ))}
     </Accordion>

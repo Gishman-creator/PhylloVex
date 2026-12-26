@@ -1,6 +1,5 @@
 import { Mark } from '@/components/brand';
 import { Rise } from '@/components/bits';
-import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Icon } from '@/components/ui/icon';
 import { Text } from '@/components/ui/text';
@@ -16,9 +15,10 @@ export default function Welcome() {
   return (
     <View className="bg-forest-deep flex-1">
       <StatusBar style="light" />
-      <Image source={PHOTO['farmer-hoeing']} resizeMode="cover" aria-hidden style={{ position: 'absolute', width: '100%', height: '100%' }} />
-      <View className="from-forest-deep via-forest-deep/75 to-forest-deep/10 absolute inset-0 bg-linear-to-t" />
-      <View className="flex-1 justify-between px-6" style={{ paddingTop: edge.top + 20, paddingBottom: edge.bottom + 24 }}>
+      <Image source={PHOTO['field-visit']} resizeMode="cover" aria-hidden style={{ position: 'absolute', width: '100%', height: '100%' }} />
+      <View className="from-forest-deep via-forest-deep/85 absolute inset-x-0 bottom-0 h-[68%] bg-linear-to-t to-transparent" />
+      <View className="from-forest-deep/60 absolute inset-x-0 top-0 h-36 bg-linear-to-b to-transparent" />
+      <View className="flex-1 justify-between px-5" style={{ paddingTop: edge.top + 20, paddingBottom: edge.bottom + 24 }}>
         <View className="flex-row items-center gap-3"><Mark size={42} white /><Text className="font-title text-2xl text-white">PhylloVex</Text></View>
         <View>
           <Rise><Text variant="h1" className="text-4xl text-white">Is your crop sick? Take a photo.</Text></Rise>
@@ -26,7 +26,6 @@ export default function Welcome() {
           <Rise order={2} className="mt-7 gap-3">
             <Button variant="sprout" size="lg" onPress={() => router.push('/setup')}><Text>Get started</Text><Icon as={ArrowRight} /></Button>
             <Button variant="glass" size="lg" onPress={() => router.replace('/home')}><Text>Skip, use sample answers</Text></Button>
-            <Badge variant="waiting" className="mt-1 self-center"><Text>Design preview with sample data</Text></Badge>
           </Rise>
         </View>
       </View>

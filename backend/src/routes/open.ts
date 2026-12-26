@@ -164,11 +164,5 @@ export function open(db: Db) {
     await q("insert into waitlist (id, country, contact) values ($1, $2, $3) on conflict do nothing", [newId(), b.country, b.contact.toLowerCase()]);
     return c.json({ ok: true }, 201);
   });
-  app.post("/messages", async (c) => {
-    form(c);
-    const b = await read(c, z.object({ name: words(120, "Your name"), email, role: words(60), message: words(4000, "Your message") }));
-    await q("insert into messages (id, name, email, role, message) values ($1, $2, $3, $4, $5)", [newId(), b.name, b.email, b.role, b.message]);
-    return c.json({ ok: true }, 201);
-  });
   return app;
 }

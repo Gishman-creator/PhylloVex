@@ -4,8 +4,9 @@ import { TextClassContext } from '@/components/ui/text';
 import { cn } from '@/lib/utils';
 import * as AlertDialogPrimitive from '@rn-primitives/alert-dialog';
 import * as React from 'react';
-import { Platform, View, type ViewProps } from 'react-native';
+import { Platform, ScrollView, StyleSheet, useWindowDimensions, type ViewStyle, View, type ViewProps } from 'react-native';
 import { FadeIn, FadeOut, ReduceMotion } from 'react-native-reanimated';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { FullWindowOverlay as RNFullWindowOverlay } from 'react-native-screens';
 
 const AlertDialog = AlertDialogPrimitive.Root;
@@ -13,6 +14,13 @@ const AlertDialog = AlertDialogPrimitive.Root;
 const AlertDialogTrigger = AlertDialogPrimitive.Trigger;
 
 const AlertDialogPortal = AlertDialogPrimitive.Portal;
+
+/** On phones a percentage width isn't enough here: the text pushes the window past the edge. So the size is exact. */
+function useWindowBox() {
+  const { width, height } = useWindowDimensions();
+  const edge = useSafeAreaInsets();
+  return { box: { width: Math.min(width - 24, 460), marginBottom: edge.bottom }, scroll: { maxHeight: height - edge.top - edge.bottom - 72 } };
+}
 
 const FullWindowOverlay = Platform.OS === 'ios' ? RNFullWindowOverlay : React.Fragment;
 
@@ -49,23 +57,28 @@ function AlertDialogOverlay({
 function AlertDialogContent({
   className,
   portalHost,
+  children,
+  style,
   ...props
 }: React.ComponentProps<typeof AlertDialogPrimitive.Content> & {
     portalHost?: string;
   }) {
+  const { box, scroll } = useWindowBox();
   return (
     <AlertDialogPortal hostName={portalHost}>
       <AlertDialogOverlay>
         <AlertDialogPrimitive.Content
           className={cn(
-            'leaf z-50 mx-auto flex w-full max-w-[460px] flex-col gap-5 bg-white p-6',
+            'leaf z-50 flex flex-col bg-white p-6',
             Platform.select({
               web: 'animate-in fade-in-0 slide-in-from-bottom-6 duration-300',
             }),
             className
           )}
-          {...props}
-        />
+          style={{ ...box, ...(StyleSheet.flatten(style as ViewStyle) ?? {}) }}
+          {...props}>
+          <ScrollView style={scroll} className="grow-0" contentContainerClassName="gap-5" bounces={false}>{children as React.ReactNode}</ScrollView>
+        </AlertDialogPrimitive.Content>
       </AlertDialogOverlay>
     </AlertDialogPortal>
   );
