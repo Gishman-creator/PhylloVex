@@ -9,10 +9,12 @@ import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Field, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
-import { api, messageOf } from "@/lib/api";
+import { api, ApiError, messageOf } from "@/lib/api";
 import { signOut } from "@/lib/company";
 
 type Me = { name: string; role: string } | null;
+/** A wrong password and an unanswered request (status 0) read the same. Someone whose own internet is off is still told so. */
+const signInError = (e: unknown) => (e instanceof ApiError && !e.status && navigator.onLine ? "That email and password don’t match." : messageOf(e));
 const home = (role: string) => (role === "Administrator" ? "/admin" : "/reviewer");
 
 export function SignInForm() {
@@ -29,7 +31,7 @@ export function SignInForm() {
     try {
       const { role } = await api<{ role: string }>("/sign-in", { body: { email: f.get("email"), password: f.get("password") } });
       router.push(home(role));
-    } catch (x) { setError(messageOf(x)); setBusy(false); }
+    } catch (x) { setError(signInError(x)); setBusy(false); }
   };
 
   if (me) return (
