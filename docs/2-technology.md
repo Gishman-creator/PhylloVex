@@ -9,19 +9,22 @@ Items without a mark come from the Gemini conversation. **[Assumption]** marks w
 | Training the recognition | Google Colab with PyTorch or TensorFlow, starting from MobileNetV3 | Free, and builds on a model that already understands pictures | Later |
 | Running it on the phone | TensorFlow Lite or ONNX Runtime | Small enough for budget Android phones, no internet needed | Later |
 | Practice photos | iNaturalist, PlantDoc, GBIF, plus 50 to 100 local phone photos per problem | Real, messy field photos matter more than perfect lab ones | Later |
-| Mobile app | Flutter or React Native, with an SQLite queue | One app codebase; reports wait safely on the phone until there is signal | Later |
-| Data and alerts | Supabase or Firebase | Ready-made storage, sign-in and updates | Later |
+| Mobile app | Expo (React Native) with React Native Reusables | Requested by you. One app for Android and iPhone | **Design built now** |
+| Reports waiting on the phone | SQLite | Reports wait safely until there is signal | Later |
+| Backend | Node.js with Hono **[Assumption]** | Small and quick, and the same language as the website and app | **Used now** |
+| Storage | PostgreSQL. PGlite, a small version that needs no installation, on your own computer **[Assumption]** | Widely used, free and dependable | **Used now** |
+| Sending warnings | An SMS or WhatsApp service | Reaches farmers without internet | Later |
 | Reviewer map | Leaflet or Mapbox | Interactive maps | **Leaflet used now** |
 | Website and dashboards | Next.js | Requested by you; the conversation names no web framework | **Used now** |
 | Web building blocks | shadcn/ui with Tailwind CSS | Requested by you. Ready-made buttons, menus and tables, restyled in the PhylloVex look | **Used now** |
 | Web movement, charts and icons | TypeScript, Motion, Recharts, Lucide **[Assumption]** | Common, well supported companions to Next.js | **Used now** |
 
 ### Choices still open
-- **Supabase or Firebase:** Supabase is suggested, because its PostgreSQL database can handle "within 5 km" questions through PostGIS. **[Assumption]**
-- **Flutter or React Native:** React Native would share a language (TypeScript) with this website. **[Assumption]**
+- **Where to run the backend:** any service that runs Node.js with PostgreSQL. The conversation suggested Supabase or Firebase. Supabase can still provide the PostgreSQL. **[Assumption]**
+- **Which SMS service:** to be chosen for each country, by price and coverage.
 - **Leaflet or Mapbox:** Leaflet was chosen for the design because it needs no account or key. **[Assumption]**
 
-## Planned architecture
+## Architecture
 
 ```mermaid
 flowchart LR
@@ -29,7 +32,7 @@ flowchart LR
     A[Photo] --> B[Quality check] --> C[Offline recognition]
     C -->|sure or unsure| D[(Waiting reports)]
   end
-  D -->|signal returns| E[Backend: later]
+  D -->|signal returns| E[Backend]
   D -.->|Bluetooth or Wi-Fi Direct| P[Another phone] -.-> E
   X[Pest records, advisories, weather] --> E
   E --> F[Group nearby reports]
@@ -42,18 +45,18 @@ flowchart LR
   M -->|proof, test, trial| G
 ```
 
-**Today only the two dashboards and the public website exist, as a design.** There is no backend, database, API or real sign-in.
+**Today** the website, both dashboards and the backend work together, with sample data. The phone app is a design and is not connected yet. No email, SMS or WhatsApp message is sent.
 
-## Draft data model **[Assumption]**
+## Data model **[Assumption]**
 
-The conversation names four tables: Users, Reports, Clusters and Alerts. The fields and the extra tables are proposals.
+The conversation names four tables: Users, Reports, Clusters and Alerts. The rest was added. This is the short version; the exact tables are in `backend/src/schema.sql`.
 
 | Table | Main fields |
 |---|---|
-| Users | name, role, status, country, places, crops, languages, alert preference |
+| People and farmers | name, role, status, country, places, crops, languages, alert preference |
 | Reports | photo, crop, suspected problem, confidence, location, time, farmer's answer, status, reviewer |
-| Clusters | problem, crop, centre, radius, first and last report, status |
-| Alerts | cluster, message, crop, zone, channel, sent time |
+| Outbreaks (clusters) | problem, crop, centre, radius, first and last report, status |
+| Warnings (alerts) | cluster, message, crop, zone, channel, sent time |
 | Check-ins *(extra)* | report, due date, answer: yes, same or worse |
 | Applications *(extra)* | person, how they came in, proof, checks, test score, trial result, stage, history |
 | Trial decisions *(extra)* | report, decision, by whom, lead reviewer's answer |
@@ -81,8 +84,10 @@ The conversation suggests writing a data ethics note but does not contain one. P
 
 ## Before the design becomes a live product
 
-1. Choose Supabase or Firebase and add real sign-in with roles.
-2. Replace `web/src/lib/sample-data.ts` and `web/src/lib/company.ts` with real data.
-   Proof documents are sensitive: store them privately and delete them when no longer needed.
-3. Agree on a map tile provider. The design uses the public OpenStreetMap server, which is fine for previews and not meant for heavy traffic.
-4. Write the real privacy policy and contact details.
+1. Put the backend and a PostgreSQL database online, with daily backups, and start it with `NODE_ENV=production` so no sample data is added.
+2. Connect email, for invitations and new passwords, and an SMS service for warnings.
+3. Connect the phone app. The backend already has the addresses it needs.
+4. Decide how long to keep proof documents. They are private now, but nothing deletes them automatically yet.
+5. Agree on a map tile provider. The design uses the public OpenStreetMap server, which is fine for previews and not meant for heavy traffic.
+6. Have someone independent test the security.
+7. Write the real privacy policy and contact details.

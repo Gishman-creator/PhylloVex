@@ -1,19 +1,25 @@
 # 3. The mobile app and the web version
 
-## Mobile app (planned, not built)
+## Mobile app (design built now)
 
-From the conversation:
-- Setup: crops, location, language, alert preference
-- Guided camera with a quality check
-- Offline recognition with an "Unsure" answer
-- Two or three visual signs to check, and treatment in three steps
-- Reports that wait for signal, and phone-to-phone sending
-- Alerts for the farmer's own crops nearby
-- The 7-day "Did it work?" question
+You can open it on a phone and click through every screen. **It is only the design:** the camera and the recognition are pretend, and nothing is saved or sent.
+
+| Screen | What the farmer does there |
+|---|---|
+| Welcome and setup | Chooses language, crops, place and how to be warned, in four short steps |
+| Home | Starts a photo check. Sees a warning nearby and the 7-day question |
+| Photo check | Chooses the plant and fills the box with one leaf. The app says "clear", "not sure" or "too blurry" |
+| Answer | Sees the likely problem, how sure the app is, signs to compare, and treatment in three steps |
+| Photos | Follows each photo: waiting for signal, with a reviewer, or answered |
+| Warnings | Sees what is confirmed nearby, how far away, and what to look for |
+| Did it work? | Answers better, same or worse, and can ask for help |
+| Settings | Changes crops, place, warnings, quiet nights and data use |
+
+Still to come: the real camera and recognition, saving on the phone, sending to the backend, phone-to-phone sending, and Kinyarwanda and French checked by fluent speakers.
 
 It must suit **budget Android phones** and work in the languages of each country, starting with English, Kinyarwanda and French.
 
-## Web version (design built now)
+## Web version (working, with sample data)
 
 The conversation only describes the map dashboard for the people who check reports. The public pages and the administrator dashboard were requested separately, and their detailed contents are **[Assumption]**.
 
@@ -31,9 +37,8 @@ The conversation only describes the map dashboard for the people who check repor
 | Invitation | `/invitation` | What an invited person sees |
 | Trust and data | `/trust` | Uncertainty, human checks and privacy principles |
 | About | `/about` | The project, its principles and its stage |
-| Roadmap | `/roadmap` | What is done and what comes next |
-| Contact | `/contact` | Form design; nothing is sent |
-| Dashboard preview | `/sign-in` | Choose a dashboard. There is no account or password |
+| Reviewer sign in | `/sign-in` | For reviewers and PhylloVex staff, with email and password. Farmers don't need it |
+| New password | `/new-password` | Opens from a private link made by an administrator |
 | Photo credits | `/credits` | Who took each photo, and its licence |
 
 ### Reviewer dashboard
@@ -56,7 +61,8 @@ The conversation only describes the map dashboard for the people who check repor
 | Countries | `/admin/countries` | Get a country ready, open or pause it, and see who covers each place |
 | Crops and pests | `/admin/crops` | Crop packs and photos waiting to improve recognition |
 | Data sources | `/admin/sources` | Outside sources, licences and freshness |
+| Messages | `/admin/messages` | Messages people sent. The contact page was removed, so no new ones arrive |
 | Settings | `/admin/settings` | Notifications, outbreak rules, reviewer rules, languages, privacy and display |
 
 ### What is real and what is not
-Buttons in the dashboards change what you see until you refresh the page. Nothing is saved or sent. **All people, reports, outbreaks and numbers are invented sample data**, even though the maps show real places (Huye and Gisagara in Rwanda). No country is really open. The location is an **[Assumption]**, based on Kinyarwanda and "district/sector" appearing in the conversation.
+Sign-in, decisions, applications, invitations and settings are really saved, and the backend checks what each person may do. No email, SMS or WhatsApp message goes out: an administrator copies invitation and password links and sends them. Warnings are saved, but no phone receives them yet. **All people, reports, outbreaks and numbers are invented sample data**, even though the maps show real places (Huye and Gisagara in Rwanda). No country is really open. The location is an **[Assumption]**, based on Kinyarwanda and "district/sector" appearing in the conversation.

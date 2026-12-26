@@ -1,0 +1,113 @@
+@import "tailwindcss";
+@import "uniwind";
+@import "tw-animate-css";
+
+/* The same colours, font and leaf shape as the website (see docs/6-brand.md). */
+@theme {
+  --color-forest: #1f5631;
+  --color-forest-deep: #143a21;
+  --color-leaf: #2a7246;
+  --color-olive: #738b3d;
+  --color-olive-deep: #51642a;
+  --color-sprout: #d3e593;
+  --color-mist: #edf3ea;
+  --color-sage: #d5e2cf;
+  --color-rust: #a8431c;
+  --color-rust-deep: #8c3413;
+  --color-rust-soft: #fbe6dc;
+  --color-amber: #8a5a00;
+  --color-amber-soft: #fdeec6;
+  --color-pest: #9b2f5f;
+  --color-pest-soft: #fae5ed;
+  --color-disease: #1b5c9e;
+  --color-disease-soft: #e1edf9;
+
+  /* On phones every weight is its own font file. */
+  --font-body: "Commissioner_400Regular";
+  --font-strong: "Commissioner_600SemiBold";
+  --font-title: "Commissioner_800ExtraBold";
+
+  --text-xs: 13px;
+  --text-xs--line-height: 18px;
+  --text-sm: 15px;
+  --text-sm--line-height: 21px;
+  --text-base: 17px;
+  --text-base--line-height: 25px;
+  --text-lg: 19px;
+  --text-lg--line-height: 26px;
+  --text-xl: 22px;
+  --text-xl--line-height: 28px;
+  --text-2xl: 26px;
+  --text-2xl--line-height: 31px;
+  --text-3xl: 32px;
+  --text-3xl--line-height: 36px;
+  --text-4xl: 40px;
+  --text-4xl--line-height: 43px;
+
+  --spacing-hairline: hairlineWidth();
+}
+
+/* Three round corners and one pointed corner, like a leaf tip. */
+@utility leaf {
+  border-top-left-radius: 28px;
+  border-top-right-radius: 6px;
+  border-bottom-right-radius: 28px;
+  border-bottom-left-radius: 28px;
+}
+@utility leaf-sm {
+  border-top-left-radius: 18px;
+  border-top-right-radius: 4px;
+  border-bottom-right-radius: 18px;
+  border-bottom-left-radius: 18px;
+}
+@utility leaf-xs {
+  border-top-left-radius: 11px;
+  border-top-right-radius: 3px;
+  border-bottom-right-radius: 11px;
+  border-bottom-left-radius: 11px;
+}
+
+@layer theme {
+  :root {
+    @variant light {
+      --color-background: #f1f5ee;
+      --color-foreground: #14291c;
+      --color-card: #ffffff;
+      --color-card-foreground: #14291c;
+      --color-popover: #ffffff;
+      --color-popover-foreground: #14291c;
+      --color-primary: #1f5631;
+      --color-primary-foreground: #ffffff;
+      --color-secondary: #e0ebda;
+      --color-secondary-foreground: #143a21;
+      --color-muted: #edf3ea;
+      --color-muted-foreground: #4b5f51;
+      --color-accent: #e4eddf;
+      --color-accent-foreground: #143a21;
+      --color-destructive: #a8431c;
+      --color-border: #d9e4d5;
+      --color-input: #8a9c8d;
+      --color-ring: #2a7246;
+    }
+    @variant dark {
+      --color-background: #f1f5ee;
+      --color-foreground: #14291c;
+      --color-card: #ffffff;
+      --color-card-foreground: #14291c;
+      --color-popover: #ffffff;
+      --color-popover-foreground: #14291c;
+      --color-primary: #1f5631;
+      --color-primary-foreground: #ffffff;
+      --color-secondary: #e0ebda;
+      --color-secondary-foreground: #143a21;
+      --color-muted: #edf3ea;
+      --color-muted-foreground: #4b5f51;
+      --color-accent: #e4eddf;
+      --color-accent-foreground: #143a21;
+      --color-destructive: #a8431c;
+      --color-border: #d9e4d5;
+      --color-input: #8a9c8d;
+      --color-ring: #2a7246;
+    }
+  }
+}

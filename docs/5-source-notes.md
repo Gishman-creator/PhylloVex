@@ -7,7 +7,7 @@ PhylloVex is idea number 3 in its list, "Invasive Species & Crop Pest Crowdsourc
 ## Not in the conversation
 - **The final name choice.** PhylloVex is one of Gemini's suggestions; you confirmed it in your request.
 - **The logo.** You supplied the image separately and chose number 8.
-- **Next.js, the public website and the administrator dashboard.** These come from your request.
+- **Next.js, the public website, the administrator dashboard and the Expo phone app.** These come from your request.
 - **The company model, reviewers, applications and countries.** You decided these while we were designing.
 - **Company details.** No team, address, founding date or partners were given, so none are claimed.
 - **A roadmap, prices, or a privacy policy.**

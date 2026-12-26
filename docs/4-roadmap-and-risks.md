@@ -4,12 +4,12 @@ The conversation contains recommendations but no roadmap. The order below is an 
 
 | Phase | Goal | Finished when |
 |---|---|---|
-| **1. Web design** *(now)* | Agree on the look and content | You approve the website and dashboards |
+| **1. Design and first version** *(now)* | Agree on the look and content. The website and backend work with sample data, and the phone app is designed | You approve the website, dashboards and phone screens |
 | **2. Talk to real users** | Check the idea with farmers and crop experts | Their feedback is written down and the design adjusted |
 | **3. Choose the first problems** | Pick 3 to 5 pests or diseases with an agronomist | List and treatment advice approved |
 | **4. Recognition prototype** | Collect photos and train the first model | Tested on 20 to 30 new outdoor photos per the conversation's advice, with results published honestly |
-| **5. Backend** | Storage, sign-in, grouping, alerts | The dashboards run on real test data |
-| **6. Mobile app** | Offline capture and sending | A report travels from phone to reviewer and back |
+| **5. Go online** | Put the backend online, and connect email and SMS | The dashboards run on real test data |
+| **6. Connect the phone app** | Real camera, offline recognition and sending | A report travels from phone to reviewer and back |
 | **7. First reviewers** | Invite and test a few trusted people in the first country | Enough reviewers for the pilot area |
 | **8. Small pilot** | For example 10 households or one cooperative | Before-and-after results measured |
 | **9. More countries** | Open them one at a time | Each one passes its readiness list |

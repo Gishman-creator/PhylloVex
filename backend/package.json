@@ -1,0 +1,30 @@
+{
+  "name": "phyllovex-backend",
+  "version": "1.0.0",
+  "description": "The PhylloVex backend: sign-in, reviews, warnings and the farmer API",
+  "scripts": {
+    "test": "node --test \"test/*.test.ts\"",
+    "setup": "node -e \"const f=require('node:fs');if(!f.existsSync('.env'))f.copyFileSync('.env.example','.env')\"",
+    "predev": "npm run -s setup",
+    "dev": "node --env-file=.env --watch src/server.ts",
+    "start": "node src/server.ts",
+    "add-admin": "node --env-file-if-exists=.env src/add-admin.ts",
+    "check": "tsc"
+  },
+  "type": "module",
+  "dependencies": {
+    "@electric-sql/pglite": "^0.6.4",
+    "@hono/node-server": "^2.2.0",
+    "hono": "^5.0.5",
+    "pg": "^8.23.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/pg": "^8.23.1",
+    "typescript": "^7.1.2"
+  },
+  "engines": {
+    "node": ">=24"
+  }
+}
